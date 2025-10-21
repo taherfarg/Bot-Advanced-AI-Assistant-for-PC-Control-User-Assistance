@@ -1,0 +1,35 @@
+langchain==0.3.26
+langchain-community==0.3.27
+langchain-core==0.3.70
+langchain-ollama==0.3.5
+langchain-openai==0.3.28
+ollama==0.5.1
+openai==1.97.0
+python-dotenv==1.1.1
+pyttsx3==2.99
+pytz==2025.2
+SpeechRecognition==3.14.3
+PyAudio==0.2.14
+
+# Python 3.13+ compatibility (aifc module was removed in Python 3.13)
+# These packages are auto-installed with SpeechRecognition 3.14.3+
+standard-aifc>=3.13.0
+standard-chunk>=3.13.0
+audioop-lts>=0.2.2
+
+# Additional tool dependencies
+mss==10.0.0
+duckduckgo-search==8.1.1
+pytesseract==0.3.13
+
+# New enhanced features
+requests==2.31.0
+beautifulsoup4==4.12.2
+psutil==5.9.5
+pathlib==1.0.1
+
+# Advanced Window Control (Module 3)
+pywin32>=306
+
+# Notification & Feedback System (Module 7)
+win10toast>=0.9

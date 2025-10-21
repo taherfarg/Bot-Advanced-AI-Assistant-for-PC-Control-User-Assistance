@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bot-ai-assistant
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TRIGGER_WORD=Bot
+      - PAUSE_THRESHOLD=2.5
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    # Audio device access (Linux)
+    devices:
+      - /dev/snd:/dev/snd
+    # Network mode for accessing host services
+    network_mode: host
+    restart: unless-stopped
+    
+  # Optional: Ollama service
+  ollama:
+    image: ollama/ollama:latest
+    container_name: bot-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:
+
